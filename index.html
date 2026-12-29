@@ -711,7 +711,7 @@ copyBtn.addEventListener('click', async () => {
   setTimeout(() => { copyBtn.textContent = 'Copiar'; copyBtn.classList.remove('copied'); }, 2000);
 });
 
-// Volver al inicio del formulario tras su envío
+// Ajustar formulario tras el envío
 const googleForm = document.getElementById('google-form');
 let cargaInicial = true;
 
@@ -721,6 +721,10 @@ googleForm.addEventListener('load', () => {
         return;
     }
 
+    // Reducir altura del iframe
+    googleForm.style.height = '250px';
+
+    // Subir al inicio del formulario
     googleForm.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
